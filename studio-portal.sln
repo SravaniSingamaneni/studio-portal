@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.37710.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "studio-portal", "studio-portal.esproj", "{E5DCABE0-0AFB-3345-BAA2-AE602179ABFA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "studio-portal-apis", "..\studio-portal-apis\studio-portal-apis.csproj", "{5CE2512B-04ED-4F74-8141-A461D0DC9DF0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,6 +19,10 @@ Global
 		{E5DCABE0-0AFB-3345-BAA2-AE602179ABFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E5DCABE0-0AFB-3345-BAA2-AE602179ABFA}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E5DCABE0-0AFB-3345-BAA2-AE602179ABFA}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{5CE2512B-04ED-4F74-8141-A461D0DC9DF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CE2512B-04ED-4F74-8141-A461D0DC9DF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CE2512B-04ED-4F74-8141-A461D0DC9DF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CE2512B-04ED-4F74-8141-A461D0DC9DF0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
