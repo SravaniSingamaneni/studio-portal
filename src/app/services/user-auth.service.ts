@@ -16,8 +16,8 @@ export class UserAuthService {
   private apiUrl = 'https://localhost:7064/api/UserAuth';
   constructor(private http: HttpClient) { }
 
-  register(request: SignUpRequest): Observable<any> {
-    return this.http.post(
+  register(request: SignUpRequest): Observable<string> {
+    return this.http.post<string>(
       `${this.apiUrl}/register`, request
     );
   }
