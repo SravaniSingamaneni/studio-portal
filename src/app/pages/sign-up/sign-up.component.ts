@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { AbstractControl, FormBuilder, ValidationErrors, Validators } from '@angular/forms';
+import { UserAuthService } from '../../services/user-auth.service';
 
 // Group-level validator: passwords must match
 function passwordsMatch(group: AbstractControl): ValidationErrors | null {
@@ -28,7 +29,10 @@ export class SignUpComponent {
     { validators: passwordsMatch }
   );
 
-  constructor(private fb: FormBuilder) { }
+  constructor(
+    private fb: FormBuilder,
+    private userAuthService: UserAuthService
+  ) { }
 
   get f() { return this.form.controls; }
 
@@ -37,8 +41,28 @@ export class SignUpComponent {
       this.form.markAllAsTouched();
       return;
     }
-    // Later: POST to the ASP.NET Core API. Never log passwords.
-    console.log('Sign up for:', this.form.value.email);
-    this.submitted = true;
+
+    //API call
+    const payload = {
+      fullName: this.form.value.name ?? '',
+      email: this.form.value.email ?? '',
+      password: this.form.value.password ?? '',
+      confirmPassword: this.form.value.confirmPassword ?? ''
+    };
+
+    this.userAuthService.register(payload)
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          alert('Registration Successful');
+        },
+        error: (error) => {
+          console.error(error);
+          alert('Registration Failed');
+          //console.log('Full Error:', error);
+          //alert(error.status);
+          //alert(JSON.stringify(error.error));
+        }
+      });
   }
 }
