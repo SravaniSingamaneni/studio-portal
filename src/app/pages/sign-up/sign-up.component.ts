@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { AbstractControl, FormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { UserAuthService } from '../../services/user-auth.service';
+import { Router } from '@angular/router';
 
 // Group-level validator: passwords must match
 function passwordsMatch(group: AbstractControl): ValidationErrors | null {
@@ -31,7 +32,8 @@ export class SignUpComponent {
 
   constructor(
     private fb: FormBuilder,
-    private userAuthService: UserAuthService
+    private userAuthService: UserAuthService,
+    private router: Router
   ) { }
 
   get f() { return this.form.controls; }
@@ -53,15 +55,25 @@ export class SignUpComponent {
     this.userAuthService.register(payload)
       .subscribe({
         next: (response) => {
-          console.log(response);
-          alert('Registration Successful');
+          if (response.success) {
+            this.submitted = true;
+
+            this.router.navigate(['/sign-in'], {
+              queryParams: {
+                registered: 'true'
+              }
+            });
+            }
         },
+
         error: (error) => {
-          console.error(error);
-          alert('Registration Failed');
-          //console.log('Full Error:', error);
-          //alert(error.status);
-          //alert(JSON.stringify(error.error));
+          console.error('Registration API Error:', {
+            status: error.status,
+            message: error.message,
+            response: error.error
+          });
+
+          alert('Registration failed. Please try again.');
         }
       });
   }

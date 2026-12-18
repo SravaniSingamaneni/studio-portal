@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { UserAuthService } from '../../services/user-auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-in',
@@ -15,16 +17,56 @@ export class SignInComponent {
     remember: [false],
   });
 
-  constructor(private fb: FormBuilder) { }
+  constructor(
+    private fb: FormBuilder,
+    private userAuthService: UserAuthService,
+    private router: Router
+  ) { }
 
   get f() { return this.form.controls; }
 
-  onSubmit() {
+  onSubmit(): void {
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    // Later: send to the ASP.NET Core API. Never log passwords.
-    console.log('Sign in attempt for:', this.form.value.email);
+
+    const payload = {
+      email: this.form.value.email ?? '',
+      password: this.form.value.password ?? ''
+    };
+
+    this.userAuthService.login(payload)
+      .subscribe({
+
+        next: (response) => {
+
+          // Temporary browser-session storage
+          sessionStorage.setItem(
+            'authToken',
+            response.token
+          );
+
+          sessionStorage.setItem(
+            'userFullName',
+            response.userFullName
+          );
+
+          this.router.navigate(['/']);
+
+        },
+
+        error: (error) => {
+
+          console.error('Login failed:', {
+            status: error.status,
+            message: error.message
+          });
+
+          alert('Invalid email or password.');
+        }
+
+      });
   }
 }
